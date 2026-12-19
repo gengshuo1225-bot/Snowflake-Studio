@@ -1,0 +1,374 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg-app);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Winter Sky Backdrop for Stage 3 Window View */
+.sf-paper-sky {
+  background-color: var(--color-sky-bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 84% 18%, rgba(223, 240, 250, 0.65) 0%, transparent 38%),
+    radial-gradient(circle at 72% 82%, rgba(169, 214, 238, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 26% 78%, rgba(255, 255, 255, 0.35) 0%, transparent 44%);
+}
+
+/* Grease-Pencil ~7fps stepped boil (compositor-only, zero layout/text blur) */
+@keyframes sf-boil-jitter {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0.45px, -0.35px, 0) rotate(0.11deg);
+  }
+  50% {
+    transform: translate3d(-0.4px, 0.35px, 0) rotate(-0.1deg);
+  }
+  75% {
+    transform: translate3d(0.25px, 0.4px, 0) rotate(0.08deg);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+}
+
+@layer components {
+  .sf-sketch-boil {
+    animation: sf-boil-jitter 0.56s steps(4, end) infinite;
+  }
+
+  /* Hand-Drawn Sketch Card: crisp inner text + curved Gift-Box ink outline via ::after */
+  .sf-sketch-card {
+    position: relative;
+    background-color: var(--color-bg-card);
+    border: 1px solid transparent;
+    border-radius: 16px 12px 17px 13px / 12px 16px 13px 17px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sf-sketch-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1.6px solid #DF8B73;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.56s steps(4, end) infinite;
+  }
+
+  .sf-sketch-card-ink::after {
+    border-color: var(--color-crayon-line);
+  }
+
+  .sf-sketch-card-accent::after {
+    border-color: var(--color-accent-primary);
+  }
+
+  /* Curved hand-drawn border for compact controls, buttons & segmented bars */
+  .sf-sketch-outline {
+    position: relative;
+    border-color: transparent !important;
+  }
+
+  .sf-sketch-outline::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1.45px solid #E29B85;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.62s steps(4, end) infinite;
+  }
+
+  .sf-sketch-outline-active::after {
+    border-color: var(--color-accent-primary);
+  }
+
+  /* Curved hand-drawn horizontal/vertical dividers for Studio layout */
+  .sf-sketch-divider-b {
+    position: relative;
+    border-bottom-color: transparent !important;
+  }
+  .sf-sketch-divider-b::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: #E2A997;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.68s steps(4, end) infinite;
+  }
+
+  .sf-sketch-divider-t {
+    position: relative;
+    border-top-color: transparent !important;
+  }
+  .sf-sketch-divider-t::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: #E2A997;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.68s steps(4, end) infinite;
+  }
+
+  .sf-sketch-divider-r {
+    position: relative;
+    border-right-color: transparent !important;
+  }
+  .sf-sketch-divider-r::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -1px;
+    width: 2.5px;
+    border-radius: 999px;
+    background: #E2A997;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.68s steps(4, end) infinite;
+  }
+
+  .sf-sketch-divider-l {
+    position: relative;
+    border-left-color: transparent !important;
+  }
+  .sf-sketch-divider-l::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2.5px;
+    border-radius: 999px;
+    background: #E2A997;
+    pointer-events: none;
+    filter: url(#crayon-sketch-light);
+    animation: sf-boil-jitter 0.68s steps(4, end) infinite;
+  }
+}
+
+/* Custom Range Slider (4px track, active segment fill, 14px white thumb with ice-blue border) */
+input[type="range"].sf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+input[type="range"].sf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-accent-primary);
+  box-shadow: 0 1px 2px rgba(26, 34, 51, 0.14);
+  cursor: grab;
+  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+input[type="range"].sf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].sf-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.06);
+}
+
+input[type="range"].sf-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-accent-primary-soft);
+}
+
+input[type="range"].sf-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-accent-primary);
+  box-shadow: 0 1px 2px rgba(26, 34, 51, 0.14);
+  cursor: grab;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* Subtle custom scrollbars for panels */
+.sf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sf-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+.sf-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+@keyframes sf-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sf-preview-fade {
+  animation: sf-fade-in var(--duration-fade) var(--ease-out);
+}
+
+/* Stage transitions */
+@keyframes sf-stage-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.sf-stage-enter {
+  animation: sf-stage-enter 360ms var(--ease-story) both;
+}
+
+@keyframes sf-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sf-window-zoom-enter {
+  animation: sf-zoom-in 420ms var(--ease-story) both;
+}
+
+/* Falling preset snowflakes in winter sky */
+@keyframes sf-snowfall {
+  0% {
+    transform: translate3d(0, -14vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--sf-flake-opacity, 0.92);
+  }
+  50% {
+    transform: translate3d(var(--sf-sway-x, 18px), 48vh, 0) rotate(140deg);
+    opacity: var(--sf-flake-opacity, 0.92);
+  }
+  88% {
+    opacity: var(--sf-flake-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--sf-sway-x, 18px) * -0.6), 112vh, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+.sf-falling-flake {
+  animation-name: sf-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* 3D Window Hinged Shutters */
+.sf-shutter-stage {
+  perspective: 1200px;
+}
+
+.sf-shutter-left {
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-shutters-open .sf-shutter-left {
+  transform: rotateY(-128deg);
+}
+
+.sf-shutter-right {
+  transform-origin: right center;
+  transform: rotateY(0deg);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-shutters-open .sf-shutter-right {
+  transform: rotateY(128deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-falling-flake,
+  .sf-stage-enter,
+  .sf-window-zoom-enter,
+  .sf-sketch-boil,
+  .sf-sketch-card::after,
+  .sf-sketch-outline::after,
+  .sf-sketch-divider-b::before,
+  .sf-sketch-divider-t::before,
+  .sf-sketch-divider-r::before,
+  .sf-sketch-divider-l::before {
+    animation: none !important;
+  }
+  .sf-sketch-card::after,
+  .sf-sketch-outline::after,
+  .sf-sketch-divider-b::before,
+  .sf-sketch-divider-t::before,
+  .sf-sketch-divider-r::before,
+  .sf-sketch-divider-l::before {
+    filter: none !important;
+  }
+  .sf-shutter-left,
+  .sf-shutter-right {
+    transition-duration: 180ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Snowflake Studio",
+  "description": "Physically driven parametric snowflake generator with real-time 2D SVG and 3D preview and CAD/CAM export (SVG, DXF, STL, G-code).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

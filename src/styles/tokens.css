@@ -1,0 +1,71 @@
+:root {
+  /* Gift Box Theme Palette (Warm Ivory Cardstock & Terracotta Crayon Ink) */
+  --color-bg-app: #FAF5EC;
+  --color-bg-card: #FFFDF8;
+  --color-bg-subtle: #F4ECE0;
+  --color-bg-hover: #EFE4D4;
+
+  /* Crisp Snowflake Canvas (Snowflake colors preserved unchanged) */
+  --color-canvas-bg: #FFFFFF;
+  --color-canvas-grid: #EEF2F7;
+  --color-sky-bg: #CBE8F6;
+  --color-sky-wash: #DFF0FA;
+
+  /* Borders & Hand-Drawn Gift-Box Crayon Outlines */
+  --color-border: #E8D9CA;
+  --color-border-strong: #D9BFA9;
+  --color-crayon-line: #D96B4F;
+  --color-crayon-accent: #D96B4F;
+
+  /* Text Hierarchy (Warm Espresso Ink) */
+  --color-text-primary: #3D2820;
+  --color-text-secondary: #7A5E52;
+  --color-text-muted: #9D8377;
+
+  /* Brand & UI Accents (Terracotta Coral matching Gift Box Ribbon) */
+  --color-accent-primary: #D96B4F;
+  --color-accent-primary-hover: #C2583D;
+  --color-accent-primary-soft: rgba(217, 107, 79, 0.13);
+  --color-accent-cyan: #E5987E;
+  --color-accent-cyan-soft: rgba(229, 152, 126, 0.22);
+
+  /* Snowflake Drawing Colors (Explicitly Preserved Ice-Blue) */
+  --color-snowflake-stroke: #2C3E5C;
+  --color-snowflake-fill: #EAF4FF;
+  --color-snowflake-skeleton: #7FD4E8;
+
+  /* Semantic Status */
+  --color-success: #16794F;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Radius (8px grid base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-card: 14px;
+  --radius-full: 9999px;
+
+  /* Soft Warm Paper Elevation */
+  --shadow-card: 0 1px 2px rgba(61, 40, 32, 0.06);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-story: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-fade: 300ms;
+}
